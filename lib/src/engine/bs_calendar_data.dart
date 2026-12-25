@@ -1,6 +1,9 @@
 import 'bs_calendar_data_experimental.dart';
 
-/// Verified month-length table, keyed by BS year (always active).
+/// Main month-length table, keyed by BS year (always active).
+///
+/// 2082 and 2083 match the official calendar (https://npns.gov.np/). 2084
+/// onward is a projection until the official calendar is published.
 const Map<int, List<int>> kBsMonthDataVerified = <int, List<int>>{
   1969: <int>[31, 32, 31, 32, 31, 30, 30, 30, 29, 30, 29, 31],
   1970: <int>[31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],

@@ -47,6 +47,7 @@ class NepaliCalendar extends StatefulWidget {
     this.theme,
     this.language,
     this.showAdDate = false,
+    this.showTithi = false,
     this.highlightWeekends = true,
     this.highlightHolidays = true,
     this.enableHaptics = true,
@@ -103,6 +104,10 @@ class NepaliCalendar extends StatefulWidget {
 
   /// Show the equivalent AD date under the header.
   final bool showAdDate;
+
+  /// Show each day's tithi (at sunrise in Kathmandu) under the day number.
+  /// Ignored for days drawn by [dayBuilder].
+  final bool showTithi;
 
   /// Tint Saturdays with the weekend color.
   final bool highlightWeekends;
@@ -396,6 +401,7 @@ class _NepaliCalendarState extends State<NepaliCalendar> {
                   contextFor: _contextFor,
                   onTap: _handleTap,
                   builder: widget.dayBuilder,
+                  showTithi: widget.showTithi,
                   language: _language,
                   resolvedTheme: resolved,
                 ),
@@ -407,6 +413,7 @@ class _NepaliCalendarState extends State<NepaliCalendar> {
               contextFor: _contextFor,
               onTap: _handleTap,
               builder: widget.dayBuilder,
+              showTithi: widget.showTithi,
               language: _language,
               resolvedTheme: resolved,
             ),
@@ -422,6 +429,7 @@ class _Grid extends StatelessWidget {
     required this.contextFor,
     required this.onTap,
     required this.builder,
+    required this.showTithi,
     required this.language,
     required this.resolvedTheme,
   });
@@ -430,6 +438,7 @@ class _Grid extends StatelessWidget {
   final NepaliDayContext Function(NepaliGridDay) contextFor;
   final void Function(NepaliDate) onTap;
   final NepaliDayBuilder? builder;
+  final bool showTithi;
   final Language language;
   final NepaliCalendarTheme resolvedTheme;
 
@@ -451,6 +460,7 @@ class _Grid extends StatelessWidget {
         final child = custom ??
             NepaliDayCell(
               day: dayCtx,
+              showTithi: showTithi,
               language: language,
               resolvedTheme: resolvedTheme,
             );

@@ -31,16 +31,28 @@ and helpers like age, relative time and fiscal year.
 - Formatting and parsing (ASCII or Devanagari digits)
 - Age and duration, relative time (aaja / hijo), fiscal year and quarter,
   quick range presets
-- Agenda, week and heatmap views
+- Agenda, week, heatmap and full-year views
+- Tithi, sunrise and sunset, calculated offline
+- Ready-made BS/AD converter and an upcoming events list with days left
 - Nepali and English, with Devanagari numerals
 - Works on all six platforms and is WASM ready
 
 ## Supported range
 
-The verified data covers **1969 to 2250 BS** and is always on. An optional
-experimental range extends back to **1898 BS** for historical and genealogy
-apps. It is off by default and is not independently verified, so turn it on only
-if you need it:
+**1969 to 2250 BS** is always on. An optional experimental range extends back to
+**1898 BS** for historical and genealogy apps. How far each part has been
+checked:
+
+| Years (BS) | Status |
+|---|---|
+| 2084 to 2250 | Projection. Sources already disagree on 2084, so dates can change when the official calendar is published. |
+| 2082 to 2083 | Matches the official [Nepal Panchanga Nirnayak Bikas Samiti](https://npns.gov.np/) calendar. |
+| 2000 to 2081 | Matches the Hamro Patro and Nepali Patro month tables. |
+| 1969 to 1999 | Matches sampled Nepali Patro converter dates and recorded historical events. Some other sources differ by a day in a few years. |
+| 1900 to 1968 | Experimental. Matches sampled Nepali Patro converter dates and recorded historical events. |
+| 1898 to 1899 | Experimental. Astronomical estimate only. |
+
+The experimental range is off by default. Turn it on only if you need it:
 
 ```dart
 BsCalendarData.includeExperimental = true;
@@ -52,7 +64,7 @@ Add the package to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  nepali_calendar_kit: ^0.2.1
+  nepali_calendar_kit: ^0.3.0
 ```
 
 Then import it:
@@ -81,6 +93,29 @@ final date = await showNepaliDatePicker(
   lastDate: NepaliDate(2090),
   language: Language.nepali,
 );
+```
+
+### Show tithi, sunrise and sunset
+
+```dart
+NepaliCalendar(showTithi: true, language: Language.nepali);
+
+final p = NepaliPanchanga.of(NepaliDate.now());
+print(p.tithi.name(Language.nepali)); // e.g. द्वितीया
+print('${p.sunrise} - ${p.sunset}');  // Nepal clock time
+```
+
+Tithi is the one in effect at sunrise in Kathmandu, by the traditional Surya
+Siddhanta method that Nepali patros use. It matched the tithi shown by Hamro
+Patro on all 730 days of 2082 and 2083. Other years can differ when a tithi ends
+close to sunrise, so use an official panchanga for rituals and festival dates.
+
+### Converter, upcoming events and year view
+
+```dart
+NepaliDateConverter(onConverted: (bs, ad) => print('$bs = $ad'));
+NepaliUpcomingEvents(events: events, maxItems: 5);
+SingleChildScrollView(child: NepaliYearView(year: 2083, events: events));
 ```
 
 ### Pick a range

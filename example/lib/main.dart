@@ -389,6 +389,29 @@ class _DemoHomeState extends State<DemoHome> {
               ),
             ),
           ),
+          _section(
+            '17 · Calendar with tithi',
+            NepaliCalendar(language: widget.language, showTithi: true),
+          ),
+          _section(
+            '18 · Ready-made date converter',
+            NepaliDateConverter(
+              key: ValueKey<Language>(widget.language),
+              language: widget.language,
+            ),
+          ),
+          _section(
+            '19 · Upcoming events',
+            NepaliUpcomingEvents(events: _events, language: widget.language),
+          ),
+          _section(
+            '20 · Year view',
+            NepaliYearView(
+              year: NepaliDateUtils.today().year,
+              events: _events,
+              language: widget.language,
+            ),
+          ),
         ],
       ),
     );

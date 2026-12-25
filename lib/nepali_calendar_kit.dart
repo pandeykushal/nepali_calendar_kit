@@ -23,6 +23,7 @@ export 'src/engine/bs_calendar_data.dart'
 export 'src/engine/bs_calendar_data_experimental.dart'
     show kBsMonthDataExperimental;
 export 'src/engine/nepali_duration.dart';
+export 'src/engine/nepali_panchanga.dart';
 export 'src/engine/nepali_relative_time.dart';
 export 'src/engine/nepali_holidays.dart';
 export 'src/engine/nepali_holidays_dataset.dart';
@@ -45,10 +46,13 @@ export 'src/widgets/cupertino_nepali_date_picker.dart';
 export 'src/widgets/nepali_agenda_view.dart';
 export 'src/widgets/nepali_calendar.dart'
     show NepaliCalendar, NepaliRangeChanged;
+export 'src/widgets/nepali_date_converter.dart';
 export 'src/widgets/nepali_date_form_field.dart';
 export 'src/widgets/nepali_date_input_field.dart';
 export 'src/widgets/nepali_date_picker_dialog.dart';
 export 'src/widgets/nepali_date_time_picker.dart';
 export 'src/widgets/nepali_heatmap_calendar.dart';
+export 'src/widgets/nepali_upcoming_events.dart';
 export 'src/widgets/nepali_week_view.dart';
+export 'src/widgets/nepali_year_view.dart';
 export 'src/widgets/show_nepali_date_picker.dart';

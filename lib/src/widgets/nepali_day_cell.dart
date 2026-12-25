@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../engine/language.dart';
+import '../engine/nepali_panchanga.dart';
 
 import '../l10n/calendar_labels.dart';
 import '../theme/nepali_calendar_theme.dart';
@@ -18,6 +19,7 @@ class NepaliDayCell extends StatelessWidget {
     required this.day,
     required this.language,
     required this.resolvedTheme,
+    this.showTithi = false,
   });
 
   /// The day's computed state.
@@ -28,6 +30,9 @@ class NepaliDayCell extends StatelessWidget {
 
   /// A theme already run through [NepaliCalendarTheme.resolve].
   final NepaliCalendarTheme resolvedTheme;
+
+  /// Whether to show the day's tithi under the number.
+  final bool showTithi;
 
   @override
   Widget build(BuildContext context) {
@@ -59,6 +64,8 @@ class NepaliDayCell extends StatelessWidget {
     final showTodayBorder = day.isToday && !day.isSelected;
 
     final numeral = NepaliCalendarLabels.digits(day.date.day, language);
+    final tithi =
+        showTithi ? NepaliPanchanga.of(day.date).tithi.name(language) : null;
 
     final shape = t.cellShape;
     final decorated = Container(
@@ -98,25 +105,36 @@ class NepaliDayCell extends StatelessWidget {
               ),
             ),
           ),
+          if (tithi != null)
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  tithi,
+                  style: TextStyle(fontSize: 9, color: foreground),
+                ),
+              ),
+            ),
           if (day.events.isNotEmpty) _MarkerRow(day: day, theme: t),
         ],
       ),
     );
 
     return Semantics(
-      label: _semanticLabel(numeral),
+      label: _semanticLabel(tithi),
       selected: day.isSelected,
       button: !day.isDisabled,
       child: decorated,
     );
   }
 
-  String _semanticLabel(String numeral) {
+  String _semanticLabel(String? tithi) {
     final parts = <String>['Day ${day.date.day}'];
     if (day.isToday) parts.add('today');
     if (day.isSelected) parts.add('selected');
     if (day.isWeekend) parts.add('Saturday');
     if (day.isDisabled) parts.add('unavailable');
+    if (tithi != null) parts.add(tithi);
     for (final e in day.events) {
       parts.add(e.title);
     }

@@ -22,12 +22,14 @@ is the thing that must be correct and comes from *your* source.
 
 ### Two data tiers
 
-- **Verified (1969–2250)** — authoritative, always active.
+- **Verified (1969–2250)** — always active. 2084 onward is a projection; see
+  "Supported range" in the README for how each part was checked.
 - **Experimental (1898–1968)** — off by default; enable with
   `BsCalendarData.includeExperimental = true` for historical/genealogy apps.
-  Unverified; absolute pre-1969 AD dates may be ~a day off at the seam, because
-  the block was authored against a different 1969 boundary. Round-trips stay
-  consistent and the verified range is unaffected either way.
+  1901–1968 comes from the `bikram-sambat` Python package (MIT); 1898–1900 is
+  estimated from a Surya Siddhanta calculation. Checked against several dated
+  historical events, but not against an official table, so a date may still be
+  a day off.
 
 The converter math is verified: every date in the table round-trips
 BS→AD→BS with zero error.
@@ -39,7 +41,7 @@ One row per BS year, first column the year, next 12 columns the month lengths
 
 | BS Year | Baisakh | Jestha | Ashadh | Shrawan | Bhadra | Ashwin | Kartik | Mangsir | Poush | Magh | Falgun | Chaitra |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1969 | 31 | 31 | 31 | 32 | 31 | 31 | 30 | 29 | 30 | 29 | 30 | 30 |
+| 1969 | 31 | 32 | 31 | 32 | 31 | 30 | 30 | 30 | 29 | 30 | 29 | 31 |
 | 1970 | … | | | | | | | | | | | |
 | … | | | | | | | | | | | | |
 
